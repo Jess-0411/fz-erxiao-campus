@@ -5719,26 +5719,113 @@ body:has(#rc-app.campus-visiting){overflow:hidden}
   #rc-app #schoolSummary .schoolStat{font-size:11px;gap:9px;padding-inline:8px;--stat-icon:25px}
 }
 
-/* Allow for the extra row without pushing the bottom cards out of the viewport. */
+/* Desktop overview: align the rails with the dock, keeping the central scene controls clear. */
 @media(min-width:901px){
- #rc-app.fzStats:not(.data-expanded,.scene-wide,.guided-presentation,.tour-active):has(> #schoolSummary:not([hidden])){
-   &[data-module=manage] #boardLeft .fzStack{
-     --inset-y:.31em;--cap:1.74em;
-     & .lcPanel .rail-card{gap:.2em!important}
-     & .lcPanel .rail-card-heading{padding-bottom:.14em}
+ #rc-app[data-school].fzStats:not(.scene-wide,.tour-active,.guided-presentation,.interior-focus):not(:has(.ss-inline[open])){
+   --board-width:clamp(224px,18vw,740px);
+   --panel-type:clamp(10.5px,min(.91vw,1.65vh),34px);
+   --panel-space:clamp(5px,.85vh,20px);
+   --rail-foot:calc(var(--screen-foot) + var(--dock-gap));
+   &>:is(#boardLeft,#boardRight){
+     height:calc(100% - var(--screen-map-top) - var(--rail-foot));bottom:var(--rail-foot);container-type:size;
    }
-   @media(max-width:1310px) or (max-height:735px){
-     --panel-type:clamp(10.5px,min(.87vw,1.48vh),14px);
-     --panel-space:clamp(5px,.82vh,8px);
-     & .board-rail .fzStack{--inset-y:.33em;--cap:1.79em}
-     & .fzStack .lcPanel .rail-card{gap:.24em!important}
-     & .fzStack .lcPanel .rail-card-heading{padding-bottom:.19em}
-     &[data-module=manage] #boardLeft .fzStack .gmStaff .maPie{grid-template-columns:26% minmax(0,1fr)}
-     &[data-module=manage] #boardLeft .fzStack .gmStaff .lcCircle{width:100%}
+   &:not(.data-expanded)>#rc-viewport{
+     bottom:0;
+     & #sceneUtilities{bottom:calc(var(--screen-map-bottom) + 8px)}
+     & #labels{clip-path:inset(0 var(--stage-edge) var(--screen-map-bottom))}
+     &::after{
+       content:"";position:absolute;inset:auto 0 0;height:calc(1.32 * var(--screen-bottom));
+       background:linear-gradient(transparent,rgb(192 218 215 / .58));pointer-events:none
+     }
+   }
+   & .board-rail .fzStack{
+     --inset-y:.4em;--cap:1.82em;--inset-x:.74em;
+     & .lcPanel .rail-card{gap:.26em!important}
+     & .lcPanel .rail-card-heading{padding-bottom:.23em}
+     & .lcPanel .rail-card-title{font-size:1.05em;font-weight:650}
+     & .lcPanel .srBody{gap:.2em}
+     & .lcPanel .sgPair>:is(.sgRing,.medalRing){width:min(34%,17.6cqh)}
+     & .lcPanel .maRingBox{grid-template-columns:min(34%,17cqh) minmax(0,1fr);gap:1.05em}
+     & .lcPanel .gmRoll .maRingBox{grid-template-columns:min(32%,15cqh) minmax(0,1fr)}
+     & .lcPanel .evStatus .maPie{grid-template-columns:min(35%,17.5cqh) minmax(0,1fr)}
+     & .lcPanel .lcPie{grid-template-columns:min(29%,16cqh) minmax(0,1fr)}
+     & .lcPanel .lcLegend{gap:.34em}
+     & .lcPanel .gmPlot.ttPlot{height:6.7em}
+     & .lcPanel .gmDocPlot.ttPlot{height:3.75em}
+     & .lcPanel .sgList{gap:.27em}
+   }
+   @container rail (height < 555px){
+     & .board-rail .fzStack{
+       --inset-y:.29em;--cap:1.66em;--inset-x:.67em;
+       & .lcPanel .rail-card{gap:.18em!important}
+       & .lcPanel .rail-card-heading{padding-bottom:.11em}
+       & .lcPanel .srBody{gap:.16em;line-height:1.28}
+       & .lcPanel .lcLegend{gap:.24em}
+       & .lcPanel .gmStaff{gap:.18em}
+       & .lcPanel .gmRoll .maRingBox>span:last-child{gap:.12em}
+       & .lcPanel .sgList{gap:.19em}
+       & .lcPanel .ttPlot.gmPlot{height:6em}
+       & .lcPanel .ttPlot.gmDocPlot{height:3.35em}
+       & .lcPanel .maHonors>span{padding-block:.19em}
+     }
+   }
+   /* Dense attendance panels need additional room for the breakdown below each ring. */
+   &[data-module=manage] #boardLeft .fzStack{
+     --inset-y:.31em;--cap:1.72em;
+     & .lcPanel .rail-card{gap:.19em!important}
+     & .lcPanel .rail-card-heading{padding-bottom:.11em}
+     & .lcPanel .maRingBox{grid-template-columns:min(33%,14.6cqh) minmax(0,1fr)}
+     & .lcPanel .gmPlot.ttPlot .ttCol>span{font-size:.84em}
+     & .lcPanel .gmStaff .maPie{grid-template-columns:min(28%,14cqh) minmax(0,1fr)}
+   }
+   @media(max-height:690px){
+     &>.rc-floors{gap:clamp(3px,.65vh,5px);top:calc(var(--screen-map-top) + 36px);max-height:calc(100% - var(--screen-map-top) - var(--screen-map-bottom) - 100px)}
+     &>.rc-floors button{font-size:12px;min-height:0;height:clamp(21px,calc(10vh - 33px),32px);padding-block:0}
+   }
+   @media(max-width:985px){
+     &>#rc-toolbar :is(.rc-space-actions,.rc-camera-actions){gap:2px}
+     &>#rc-toolbar .rc-square{width:24px;min-width:24px;padding-inline:1px}
+     &>#rc-toolbar .rc-command,&>.fz-model-tools .rc-command{font-size:10.5px;padding-inline:3px}
+     &>#rc-toolbar #campusViewsToggle{padding-inline:3px;gap:2px}
+     &>#rc-toolbar #campusViewsToggle svg{width:11px}
+   }
+   @media(max-height:640px){
+     &:has(> #schoolSummary:not([hidden])){--stat-height:clamp(36px,6.5vh,42px);--screen-nav:26px}
+     --screen-foot:6px;--screen-gap:5px;
+     --panel-space:4px;
+     &>#schoolSummary .schoolStat{gap:.56em;padding-inline:.8em;--stat-icon:2.35em}
+     &>#schoolSummary .statCopy{display:flex;align-items:center;justify-content:space-between;gap:.4em;flex:1}
+     &>#schoolSummary .statValue{font-size:1.75em}
+     &>#schoolSummary .statUnit{font-size:.89em}
+     &>#schoolSummary .statNumber{gap:.25em}
+   }
+   @container rail (height < 470px){
+     & .board-rail .fzStack{
+       & .lcPanel .srBody{line-height:1.2;gap:.11em}
+       & .lcPanel .lcRecord{line-height:1.19}
+       & .lcPanel .ttPlot:not(.gmDocPlot,.rsBars){min-height:3.45em;height:3.45em}
+       & .lcPanel .ttPlot.gmPlot{height:5.1em}
+       & .lcPanel .ttPlot.gmDocPlot{height:2.9em}
+       & .lcPanel .lcLegend{gap:.15em}
+       & .lcPanel .maHonors>span{padding-block:.13em}
+       & .lcPanel .lesson-totals>span{padding-block:.17em}
+       & .lcPanel .gmMetrics>span{padding-block:.15em}
+       & .lcPanel .gmStaff>.srRow,
+       & .lcPanel .srBody>.maRingBox+.srRow{
+         position:absolute;top:.48em;right:2.95em;font-size:.9em;gap:.42em
+       }
+       & .lcPanel .maRingBox>span:last-child{gap:.17em}
+       & .lcPanel .gmRoll .maRingBox>span:last-child{gap:.08em}
+       & .lcPanel .evStation>span{padding-block:.09em}
+       & .lcPanel :is(.evScores,.pointGrid)>span{padding-block:.14em;gap:.16em}
+       & .lcPanel :is(.evScores,.pointGrid){gap:.28em}
+       & .lcPanel .sixGrid{gap:.38em}
+       & .lcPanel .sixTile{padding:.37em}
+       & .lcPanel .sixTile .sixCounts{padding-top:.35em}
+     }
    }
  }
 }
-
 </style>
 </head><body>
 <div id="campusPaper" data-sky="clear" aria-hidden="true"></div>
