@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN" data-iot="local"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQ/QKJZw7fowvA76XuEDbX4EaVJet+jJXiwwm3i0HBQ=' 'sha256-vYM0BRJ6TDPRO9+erYabZpr2XzGzl1RUT60lvnY4B8o=' 'sha256-O9zlP6fQ4hY7A2an12/PjX56MUR8H4P1pBlHMy0zIUk=' 'sha256-KGKYx+ru0pwCsR2yxNijHLB2uL0AJFN+0ss4Fvt1JgY=' 'sha256-14Xtj3D12TDLM7f4gr3r90eF7GH877yUMAA0ZvsMo/I='; style-src 'unsafe-inline'; img-src data: blob:; media-src data:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQ/QKJZw7fowvA76XuEDbX4EaVJet+jJXiwwm3i0HBQ=' 'sha256-vYM0BRJ6TDPRO9+erYabZpr2XzGzl1RUT60lvnY4B8o=' 'sha256-Hn2t8gijxfdsarKcMzzpHhZ1c/JGta1P+W5l7+LURM4=' 'sha256-KGKYx+ru0pwCsR2yxNijHLB2uL0AJFN+0ss4Fvt1JgY=' 'sha256-14Xtj3D12TDLM7f4gr3r90eF7GH877yUMAA0ZvsMo/I='; style-src 'unsafe-inline'; img-src data: blob:; media-src data:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
 <title>福州教育学院附属第二小学AI大数据孪生平台</title><style>#rc-app{
   --rc-cyan:#38bdf8;--rc-yellow:#facc15;--rc-ink:#e2f2ff;--rc-muted:#87a8c3;--rc-line:rgba(56,189,248,.21);
   --rc-number-font:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
@@ -4783,14 +4783,18 @@ body:has(#rc-app.campus-visiting){overflow:hidden}
 #rc-app .sixTile .sixCounts{font-size:.89em;padding-top:.7em}
 #rc-app .sixTile .sixCounts>span{gap:.18em}
 #rc-app .sixTile .sixCounts b{font-weight:700;color:var(--accent);font-family:Bahnschrift,"Microsoft YaHei",sans-serif}
-#rc-app .evStation{width:100%;display:grid;align-content:space-evenly;flex:1;gap:.15em;font-size:.91em}
-#rc-app .evStation>span{display:grid;grid-template-columns:2.24em minmax(0,1fr) 5.1em 5.1em;align-items:center;gap:.22em;line-height:1.32;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding:.27em .22em}
-#rc-app .evStation>span:first-child{font-size:.96em;font-weight:500;color:#385e54;background:#edf4ec;border-radius:.42em;padding-block:.45em}
-#rc-app .evStation>span>:nth-child(2){text-align:left;overflow:hidden;text-overflow:ellipsis;padding-left:.36em}
-#rc-app .evStation>span>:first-child{text-align:center}
-#rc-app .evStation i{margin:auto;width:1.58em;line-height:1.58;border-radius:.45em;background:#fff0d2;color:#985809;font-weight:700;font-style:normal}
-#rc-app .evStation>span:nth-child(3) i{background:#e1ede5;color:#385e54}
-#rc-app .evStation>span:nth-child(4) i{background:#ffe8d9;color:#a44417}
+#rc-app .evStation{width:100%;display:grid;grid-template-rows:auto 1fr;gap:.15em;flex:1;font-size:.91em}
+#rc-app .evStationWindow{display:grid;grid-template-columns:minmax(0,1fr);overflow:clip}
+#rc-app .evStationGroup{grid-area:1/1;display:grid;grid-template-rows:repeat(3,1fr);gap:.15em;min-width:0}
+#rc-app .evStationGroup[aria-hidden=true]{visibility:hidden}
+#rc-app .evStationRow{display:grid;grid-template-columns:2.24em minmax(0,1fr) 5.05em 5.7em;align-items:center;gap:.22em;line-height:1.32;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding:.27em .22em}
+#rc-app .evStationHead{font-size:.96em;font-weight:500;color:#385e54;background:#edf4ec;border-radius:.42em;padding-block:.45em}
+#rc-app .evStationRow>:nth-child(2){text-align:left;overflow:hidden;text-overflow:ellipsis;padding-left:.36em}
+#rc-app .evStationRow>:first-child{text-align:center}
+#rc-app .evStation i{margin:auto;width:1.58em;line-height:1.58;border-radius:.45em;color:#385e54;font-weight:700;font-style:normal}
+#rc-app .evStation i[data-rank="1"]{background:#fff0d2;color:#985809}
+#rc-app .evStation i[data-rank="2"]{background:#e1ede5;color:#385e54}
+#rc-app .evStation i[data-rank="3"]{background:#ffe8d9;color:#a44417}
 #rc-app .evStation b{color:#385e54}
 #rc-app .evStation b:last-child{color:#175c4e}
 #rc-app .pointGrid>span:nth-child(n+5)>span{font-size:.92em;letter-spacing:-.035em;color:#385e54}
@@ -4922,7 +4926,6 @@ body:has(#rc-app.campus-visiting){overflow:hidden}
 #rc-app#rc-app[data-module=assess] .lcPanel:is([data-part="3"],[data-part="4"]) .fzTitle small{margin-left:auto;font-size:.78em}
 #rc-app .evScores>span:nth-child(n+4) b{color:#986926;font-size:1.32em}
 #rc-app[data-module=assess] .pointGrid b{font-size:1.21em}
-#rc-app[data-module=assess] .evStation>span{grid-template-columns:2.24em minmax(0,1fr) 5.05em 5.7em}
 #rc-app .termHonor .fzCard{gap:.18em!important}
 #rc-app .termHonor .fzTitle,#rc-app .termHonor .honorOpen{border-radius:0;background:transparent;box-shadow:none;margin:0;cursor:pointer}
 #rc-app .termHonor .honorOpen{width:100%;padding:0;display:flex;align-items:stretch;flex:1;min-height:0;font:inherit;color:inherit;border:0}
@@ -5819,7 +5822,7 @@ body:has(#rc-app.campus-visiting){overflow:hidden}
        }
        & .lcPanel .maRingBox>span:last-child{gap:.17em}
        & .lcPanel .gmRoll .maRingBox>span:last-child{gap:.08em}
-       & .lcPanel .evStation>span{padding-block:.09em}
+       & .lcPanel .evStationRow{padding-block:.09em}
        & .lcPanel :is(.evScores,.pointGrid)>span{padding-block:.14em;gap:.16em}
        & .lcPanel :is(.evScores,.pointGrid){gap:.28em}
        & .lcPanel .sixGrid{gap:.38em}
@@ -6383,12 +6386,61 @@ function dashboardMarkup(card,i){
  return '<section class="lcPanel'+(card.project?' sixPanel':special?' termHonor':'')+(opts?' hasPeriods':'')+'" data-part="'+i+'">'+
  (special?'<div'+cls+'>':'<button'+attrs+cls+'>')+title+body+(special?'</div>':'</button>')+opts+'</section>';
 }
+// Only the visible overview owns a timer. Each group gets five full seconds after the slide.
+let stopStationRotation;
+function syncStationRotation(){
+ stopStationRotation?.();
+ stopStationRotation=null;
+ if(current?.mode!=='assess'||isExpanded())return;
+ const groups=Array.from(fzRails[1].querySelectorAll('.evStationGroup'));
+ if(groups.length<2)return;
+ const card=groups[0].closest('button[data-topic]');
+ const controller=new AbortController(),options={signal:controller.signal};
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,timer,slide=null,hovered=matchMedia('(hover:hover)').matches&&card.matches(':hover');
+ function paused(){
+  return document.hidden||hovered||card.matches(':focus-visible');
+ }
+ function schedule(){
+  clearTimeout(timer);
+  if(!slide&&!paused())timer=setTimeout(advance,5000);
+ }
+ function advance(){
+  if(paused())return;
+  const from=groups[index];
+  index=(index+1)%groups.length;
+  const to=groups[index];
+  from.setAttribute('aria-hidden','true');
+  to.setAttribute('aria-hidden','false');
+  if(reduced.matches||!to.animate){schedule();return}
+  const timing={duration:360,easing:'ease-in-out'};
+  from.animate([{visibility:'visible',transform:'translateY(0)'},{visibility:'visible',transform:'translateY(-100%)'}],timing);
+  slide=to.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],timing);
+  slide.onfinish=()=>{slide=null;schedule()};
+ }
+ card.addEventListener('pointerenter',e=>{hovered=e.pointerType==='mouse';schedule()},options);
+ card.addEventListener('pointerleave',()=>{hovered=false;schedule()},options);
+ card.addEventListener('focus',schedule,options);
+ card.addEventListener('blur',schedule,options);
+ document.addEventListener('visibilitychange',schedule,options);
+ stopStationRotation=()=>{
+  clearTimeout(timer);
+  controller.abort();
+  if(slide)slide.onfinish=null;
+  groups.forEach((group,i)=>{
+   group.getAnimations().forEach(a=>a.cancel());
+   group.setAttribute('aria-hidden',String(i!==0));
+  });
+ };
+ schedule();
+}
 function paintBoardCards(){
  const split=current.mode==='assess'?2:4;
  fzRails.forEach((el,k)=>{
   const start=k?split:0;
   el.innerHTML=report.cards.slice(start,k?undefined:split).map((c,j)=>dashboardMarkup(c,start+j)).join('');
  });
+ syncStationRotation();
 }
 function clearPage(){
  business.hidden=true;
@@ -6485,7 +6537,7 @@ function renderSchool(){
  dashboard.classList.toggle('fzStats',rich);
  leftButton.hidden=rightButton.hidden=rich;
  fzRails.forEach(el=>{el.hidden=!rich;if(!rich)el.replaceChildren()});
- if(!rich){selectedDetail=null;clearPage();return false}
+ if(!rich){stopStationRotation?.();stopStationRotation=null;selectedDetail=null;clearPage();return false}
  $('boardRight').hidden=false;
  if(!report.cards[topicIndex()])activeRailKey=topicKey(0);
  paintBoardCards();applySideFocus();
@@ -7804,8 +7856,16 @@ function fzReport(mode){
   const redDays=days,isRed=r=>r.typeId===redType.id,red=byType(redDays,redType);
   const active=within(redType).map(a=>byAct(redDays,a)).filter(a=>a.n)
    .sort((a,b)=>b.n-a.n||b.latest-a.latest||a.id.localeCompare(b.id));
-  const stationBody='<span class="evStation"><span><span>排名</span><span>活动名称</span><span>获评人数</span><span>评价次数</span></span>'+
-   active.slice(0,3).map((p,i)=>'<span><i>'+(i+1)+'</i><span>'+html(p.name)+'</span><b>'+F(p.pupils)+' 人</b><b>'+F(p.n)+' 次</b></span>').join('')+'</span>';
+  const stationGroups=[];
+  for(let start=0;start<active.length;start+=3){
+   const items=active.slice(start,start+3).map((p,i)=>{
+    const rank=start+i+1;
+    return '<span class="evStationRow"><i data-rank="'+rank+'">'+rank+'</i><span>'+html(p.name)+'</span><b>'+F(p.pupils)+' 人</b><b>'+F(p.n)+' 次</b></span>';
+   });
+   stationGroups.push('<span class="evStationGroup" aria-hidden="'+(start!==0)+'">'+items.join('')+'</span>');
+  }
+  const stationBody='<span class="evStation"><span class="evStationRow evStationHead"><span>排名</span><span>活动名称</span><span>获评人数</span><span>评价次数</span></span>'+
+   '<span class="evStationWindow">'+stationGroups.join('')+'</span></span>';
   const gradeIndex=id=>ns.findIndex((_,g)=>id<ns.slice(0,g+1).reduce((x,y)=>x+y,0));
   const partitions=grades.map(()=>[]);
   for(const r of rowsFor(redDays,isRed))partitions[gradeIndex(r.student)].push(r);
@@ -8878,6 +8938,7 @@ function sampleReport(mode){if(mode==="learn")return growthReport();
     if(expanded)savedPosition={scrolls:fzRails.map(el=>el.parentElement.scrollTop),mode:current?.mode,app:dashboard.scrollTop,page:window.scrollY,panel:panel.scrollTop,trigger};
     panel.hidden=!expanded;
     dashboard.classList.toggle('data-expanded',expanded);
+    syncStationRotation();
     if(!expanded){selectedDetail=null;activeRailKey=report?.cards?topicKey(0):'metrics'}
     applySideFocus();
     expandButton.textContent=expanded?'返回':'展开数据';
