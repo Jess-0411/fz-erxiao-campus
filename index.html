@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN" data-iot="local"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQ/QKJZw7fowvA76XuEDbX4EaVJet+jJXiwwm3i0HBQ=' 'sha256-vYM0BRJ6TDPRO9+erYabZpr2XzGzl1RUT60lvnY4B8o=' 'sha256-3+gplrQhxy0EdtVFRNW47nQLi6/hMOkg4xgynUQJFXI=' 'sha256-KGKYx+ru0pwCsR2yxNijHLB2uL0AJFN+0ss4Fvt1JgY=' 'sha256-14Xtj3D12TDLM7f4gr3r90eF7GH877yUMAA0ZvsMo/I=' 'sha256-QGQRl2WJoF0cINHAUb6Suamd3zwKIO7MFv984PlnrX0='; style-src 'unsafe-inline'; img-src data: blob:; media-src data:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQ/QKJZw7fowvA76XuEDbX4EaVJet+jJXiwwm3i0HBQ=' 'sha256-vYM0BRJ6TDPRO9+erYabZpr2XzGzl1RUT60lvnY4B8o=' 'sha256-3+gplrQhxy0EdtVFRNW47nQLi6/hMOkg4xgynUQJFXI=' 'sha256-KGKYx+ru0pwCsR2yxNijHLB2uL0AJFN+0ss4Fvt1JgY=' 'sha256-14Xtj3D12TDLM7f4gr3r90eF7GH877yUMAA0ZvsMo/I=' 'sha256-cIDay+T0dWIIpctLyDset5xCIy/fIi4MKpS+qSNxhu0='; style-src 'unsafe-inline'; img-src data: blob:; media-src data:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
 <title>福州教育学院附属第二小学AI大数据孪生平台</title><style>#rc-app{
   --rc-cyan:#38bdf8;--rc-yellow:#facc15;--rc-ink:#e2f2ff;--rc-muted:#87a8c3;--rc-line:rgba(56,189,248,.21);
   --rc-number-font:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
@@ -18031,6 +18031,25 @@ const roamDeviceData=(()=>{
    mic.setAttribute('aria-pressed','false');
    mic.title='语音提问';
  }
+ // Warm up the device's voice list before the first greeting. Some browsers load it asynchronously.
+ function mandarinVoices(){
+   try{return synth.getVoices().filter(v=>/^zh(?:[-_](?:CN|Hans)(?:[-_]|$)|$)/i.test(v.lang));}
+   catch{return [];}
+ }
+ if(canSpeak)mandarinVoices();
+ function styleXiuVoice(speech,opening,transition){
+   const voices=mandarinVoices(),local=voices.filter(v=>v.localService);
+   const pool=local.length?local:voices;
+   const named=pattern=>pool.find(v=>pattern.test(v.name));
+   const child=named(/Xiaoshuang|Xiaoyou|晓双|晓悠|童声|儿童/i);
+   const voice=child||named(/Yaoyao|瑶瑶/i)||named(/Xiaoxiao|晓晓|Xiaoyi|晓伊|Tingting|婷婷|Meijia|美佳/i)||
+     named(/Huihui|慧慧/i)||named(/female|女声/i)||pool[0];
+   speech.lang='zh-CN';
+   if(voice)speech.voice=voice;
+   // Keep the greeting bright and give spoken figures a little more time.
+   speech.pitch=child ? (opening?1.08:1.04) : (opening?1.38:transition?1.30:1.27);
+   speech.rate=opening?1.09:transition?1.07:1.01;
+ }
  function speak(text,done,transition=false){
    stopListening();cancelSpeech();busy=true;
    const id=turn;
@@ -18046,10 +18065,7 @@ const roamDeviceData=(()=>{
    if(!audible || document.hidden){finish(true);return;}
    try{
      const speech=new SpeechSynthesisUtterance(text);
-     speech.lang='zh-CN';speech.rate=1.04;speech.pitch=1.12;
-     const voices=synth.getVoices().filter(v=>/^zh[-_](CN|Hans)/i.test(v.lang));
-     const voice=voices.find(v=>v.localService && /Huihui|Yaoyao|晓晓|Xiaoxiao/i.test(v.name))||voices.find(v=>v.localService)||voices[0];
-     if(voice)speech.voice=voice;
+     styleXiuVoice(speech,text===greeting+intro,transition);
      currentSpeech=speech;
      speech.onstart=()=>{if(speech===currentSpeech)box.setAttribute('data-talk','');};
      speech.onend=()=>{if(speech===currentSpeech)finish();};
