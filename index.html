@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN" data-iot="local"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f2e6">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQ/QKJZw7fowvA76XuEDbX4EaVJet+jJXiwwm3i0HBQ=' 'sha256-vYM0BRJ6TDPRO9+erYabZpr2XzGzl1RUT60lvnY4B8o=' 'sha256-3+gplrQhxy0EdtVFRNW47nQLi6/hMOkg4xgynUQJFXI=' 'sha256-KGKYx+ru0pwCsR2yxNijHLB2uL0AJFN+0ss4Fvt1JgY=' 'sha256-14Xtj3D12TDLM7f4gr3r90eF7GH877yUMAA0ZvsMo/I=' 'sha256-cIDay+T0dWIIpctLyDset5xCIy/fIi4MKpS+qSNxhu0='; style-src 'unsafe-inline'; img-src data: blob:; media-src data:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wQ/QKJZw7fowvA76XuEDbX4EaVJet+jJXiwwm3i0HBQ=' 'sha256-vYM0BRJ6TDPRO9+erYabZpr2XzGzl1RUT60lvnY4B8o=' 'sha256-ezX9SSwgtqdA6mSC4ZWfz6X3dm6FGNTzPRc8xyyTxzg=' 'sha256-KGKYx+ru0pwCsR2yxNijHLB2uL0AJFN+0ss4Fvt1JgY=' 'sha256-14Xtj3D12TDLM7f4gr3r90eF7GH877yUMAA0ZvsMo/I=' 'sha256-cIDay+T0dWIIpctLyDset5xCIy/fIi4MKpS+qSNxhu0='; style-src 'unsafe-inline'; img-src data: blob:; media-src data:; connect-src https://api.open-meteo.com; object-src 'none'; base-uri 'none'">
 <title>福州教育学院附属第二小学AI大数据孪生平台</title><style>#rc-app{
   --rc-cyan:#38bdf8;--rc-yellow:#facc15;--rc-ink:#e2f2ff;--rc-muted:#87a8c3;--rc-line:rgba(56,189,248,.21);
   --rc-number-font:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
@@ -3045,7 +3045,6 @@ body{--campus-paper:#edf3f1;background:var(--campus-paper)}
 #rc-app.floor-inspection #connectedWingSwitches {flex-basis:auto}
 #rc-app.floor-inspection #buildingExteriorActions {gap:5px;margin-top:5px}
 #rc-app.floor-inspection #connectedIndoorSelect {max-width:410px}
-#rc-app.floor-inspection #floorCutawayButton {border-color:#83ded8;background:#235c63}
 #rc-app.floor-inspection .model-label.floor-tag {font-size:12px;font-weight:700;border:1px solid #8ddbd7;background:#183e49ee;padding:5px 9px;border-radius:5px}
 #rc-app.floor-inspection .model-label.room {font-size:11px;padding:4px 7px;background:#183e49e8;border-color:#80bfbd;max-width:190px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){#rc-app.floor-inspection .fz-model-caption {max-width:77%;padding:6px 8px}#rc-app.floor-inspection #connectedIndoorSelect{max-width:100%}#rc-app.floor-inspection .model-label.room{font-size:10px;max-width:130px}}
@@ -4310,7 +4309,7 @@ body #visitDeviceDialog button:disabled{opacity:.42;cursor:default}
 body #visitDeviceDialog button:focus-visible,#rc-viewport .vd-scene-label:focus-visible{outline:3px solid #bd672a;outline-offset:3px}
 #rc-app #rc-viewport .vd-scene-label{z-index:6;cursor:pointer;color:#164f44;font:500 15px/1.25 "Microsoft YaHei",sans-serif;text-shadow:none;letter-spacing:0;touch-action:manipulation;pointer-events:none}
 #rc-app #rc-viewport .vd-scene-label .vd-label{pointer-events:auto}
-@media(min-width:901px){#rc-app[data-school].scene-wide #presentationSceneActions:has(#siteDoorActions:not([hidden])){bottom:max(99px,calc(9vh + 25px));left:calc(2.5vw + 10px)}}
+@media(min-width:901px){#rc-app[data-school].scene-wide #presentationSceneActions:has(#siteDoorActions:not([hidden]),#floorCutawayButton:not([hidden])){bottom:max(99px,calc(9vh + 25px));left:calc(2.5vw + 10px)}}
 #rc-app #rc-viewport .vd-scene-label svg{width:1em;height:1em;stroke:currentColor;stroke-width:1.85;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
 /* Point inspection stays out of the viewport until the first double tap. */
@@ -13365,7 +13364,7 @@ window.SurveySpaces = (() => {
       for(const [i,station] of stations.entries()){
         const b=document.createElement('button');
         b.type='button';b.dataset.station=station.id;
-        b.textContent=station.id==='FZ-GATE-PHONE-R'?'校壹通 · 右侧门房':station.name+(station.kind==='campusPhone'?'':' '+String(i+1).padStart(2,'0'));
+        b.textContent=station.kind==='campusPhone'?station.name.replace('家校智联站话机','校壹通'):station.name+' '+String(i+1).padStart(2,'0');
         b.addEventListener('click',()=>{
           if(window.CampusDeviceDetails.open(station.id,b))return;
           if(station.viewId && state.courtyardSpot!==station.viewId){
@@ -14582,14 +14581,8 @@ window.SurveySpaces = (() => {
         return !(mat.clipIntersection?cuts.every(outside):cuts.some(outside));
       });
       const surveyId=hit?.object.userData.surveySpaceId;
-      if(hit?.object.userData.deviceId==='FZ-GATE-PHONE-R'){stopDrag();return;}
-      const phone=campus.gateInsideReview?.devices.find(item=>item.id===hit?.object.userData.deviceId);
-      if(phone){
-        stopDrag();
-        focusCourtyard(phone.viewId);
-        siteDoors.querySelector('[data-station="'+phone.id+'"]')?.click();
-        return;
-      }
+      // The equipment picker handles both handsets. Ignore the sign and cord sharing each ID.
+      if(campusEquipment.isPhone(hit?.object.userData.deviceId)){stopDrag();return;}
       if(surveyId && indoorIds.has(surveyId)){
         stopDrag();
         openCampusInterior(surveyId);
@@ -16745,15 +16738,19 @@ window.SurveySpaces = (() => {
   updatePublicTitle();
   // Pick the visible hardware using the active scene camera, independent of route and zoom.
   const campusEquipment=(()=>{
-    // Only the black terminal between the two grey cabinets at the guardhouse is 校壹通.
-    const phone=campus.gateInsideReview.devices.find(d=>d.id==='FZ-GATE-PHONE-R');
+    // Phone centres come from the model. The corner and outward normal follow each mounting wall.
+    const phones=new Map(campus.gateInsideReview.devices.filter(d=>d.kind==='campusPhone').map(d=>[d.id,d]));
+    const isPhone=id=>phones.has(id);
+    const phonePlacement=(id,anchor,front)=>[id,{center:new T.Vector3(...phones.get(id).position),
+      anchor:new T.Vector3(...anchor),front:new T.Vector3(...front)}];
     const exchange='ax-through-moral-exchange',review=campus.moralPassageReview;
     const origin=new T.Vector3(...review.anchors.exchange);
     const {axis,normal}=review.coordinateFrame;
     const corner=i=>-.35*axis[i]+.55*normal[i];
     const cabinetCorner=origin.clone().add(new T.Vector3(corner(0),1.93,corner(1)));
     const positions=new Map([
-      [phone.id,{center:new T.Vector3(...phone.position),anchor:new T.Vector3(29.04,1.69,91.91)}],
+      phonePlacement('FZ-GATE-PHONE-R',[29.04,1.69,91.91],[.75,0,-1.57]),
+      phonePlacement('FZ-GATE-PHONE-L',[42.766,1.845,94.053],[-.2675,0,.9635]),
       [exchange,{center:origin.clone().add(new T.Vector3(0,1,0)),anchor:cabinetCorner}]
     ]);
     const isDisplay=m=>m.userData.owner==='moralPassagePlacedDec11'&&m.userData.presentationRole==='exhibit';
@@ -16761,7 +16758,7 @@ window.SurveySpaces = (() => {
       const {object,point}=hit,id=object.userData.deviceId;
       const p=object.worldToLocal(point.clone());
       // The lettering above the phone shares its id, but is not part of the terminal.
-      if(id===phone.id)return Math.abs(p.y-phone.position[1])<=.339?id:null;
+      if(isPhone(id))return Math.abs(p.y-phones.get(id).position[1])<=.339?id:null;
       if(!isDisplay(object))return null;
       // A lifted floor is a transformed copy of the same cabinet and corridor.
       const dx=p.x-origin.x,dz=p.z-origin.z;
@@ -16780,7 +16777,7 @@ window.SurveySpaces = (() => {
     function candidates(){
       const items=[];
       if(!contextGroup.visible)return items;
-      if(terrain.visible)for(const mesh of gateInsideMeshes)if(mesh.visible&&mesh.userData.deviceId===phone.id)items.push(mesh);
+      if(terrain.visible)for(const mesh of gateInsideMeshes)if(mesh.visible&&isPhone(mesh.userData.deviceId))items.push(mesh);
       const add=m=>{if(m.isMesh&&isDisplay(m))items.push(m);};
       buildingB.group.traverseVisible(add);
       buildingB.layers?.group.traverseVisible(add);
@@ -16885,12 +16882,11 @@ window.SurveySpaces = (() => {
     }
     function mount(hit){
       const id=hardware(hit);
-      // Front directions correspond to the guardhouse stop and the passage axis.
-      if(id===phone.id)return {front:new T.Vector3(.75,0,-1.57),radius:1.62,span:1.01};
+      if(isPhone(id))return {front:positions.get(id).front.clone().transformDirection(hit.object.matrixWorld),radius:1.62,span:1.01};
       if(id===exchange)return {front:new T.Vector3(-axis[0],0,-axis[1]).transformDirection(hit.object.matrixWorld),radius:2,span:1.02};
       return null;
     }
-    return {update,station,tapDevice,rendered,mount,get pressed(){return !!press?.id;}};
+    return {update,station,tapDevice,rendered,mount,isPhone,get pressed(){return !!press?.id;}};
   })();
   window.CampusVisitCamera=(()=>{
     const vector=a=>new T.Vector3(...a);
@@ -17173,14 +17169,14 @@ window.SurveySpaces = (() => {
   let index=0,phase='closed',camera=null,autoRun=false,advanceTimer;
 // 漫游设备独立台账。所有编号和掩码姓名均为本地演示值，不读取学生档案。
 const roamDeviceData=(()=>{
- const phone='FZ-GATE-PHONE-R', exchange='ax-through-moral-exchange';
+ const phoneSeeds=new Map([['FZ-GATE-PHONE-R',1279],['FZ-GATE-PHONE-L',3821]]), exchange='ax-through-moral-exchange';
  const actions=['查看留言','发送留言','语音通话','视频通话'];
  const gifts=[['校徽书签',15],['中性笔',50],['彩色铅笔',30],['橡皮擦',10],['笔记本',35],['文具套装',80],['运动水杯',120],['折叠雨伞',150]];
  const family='陈林黄张王李吴郑许周刘徐孙杨何朱谢罗赵郭叶潘胡方苏梁蔡江唐董邓沈曾顾高冯';
  const suffix='桐悦辰然晴宇涵安轩晨琪哲远宁熙萱昕泽帆航语乐恒文阳博思颖佳言嘉妍';
  function demoRecords(device){
-  const isPhone=device===phone, records=[];
-  let seed=isPhone?1279:4291;
+  const isPhone=phoneSeeds.has(device), records=[];
+  let seed=phoneSeeds.get(device)??4291;
   const pick=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
   // 每个时间段顺序排队。分钟间隔包含完整通话时长和设备交接时间。
   const sessions=isPhone?[[448,2,2],[700,3,2],[946,5,3],[1020,2,2]]:[[585,2,3],[738,2,4],[997,3,3]];
@@ -17217,7 +17213,7 @@ const roamDeviceData=(()=>{
   return records;
  }
  function summarize(device,records){
-  const isPhone=device===phone, ids=new Set(), people=new Set(), entries=[];
+  const isPhone=phoneSeeds.has(device), ids=new Set(), people=new Set(), entries=[];
   let voiceSeconds=0,videoSeconds=0,points=0,pieces=0;
   for(const record of records){
    const {id,studentId,status,row}=record;
@@ -17241,7 +17237,7 @@ const roamDeviceData=(()=>{
  const cache=new Map();
  function read(id,page=1,pageSize=10){
   if(!cache.has(id)){
-   if(id!==phone&&id!==exchange)return summarize(id,[]);
+   if(!phoneSeeds.has(id)&&id!==exchange)return summarize(id,[]);
    cache.set(id,summarize(id,demoRecords(id)));
   }
   const data=cache.get(id);
@@ -17251,11 +17247,13 @@ const roamDeviceData=(()=>{
  }
  return {read};
 })();
+  const phoneDetails={
+    name:'校壹通',icon:'call',
+    intro:'放学前，学生刷卡或通过人脸识别，就能在校壹通上查看家长留言，确认今天谁来接。接送安排有变，可以给家长留言，或通过语音通话商量碰面地点。刚领到奖状的孩子，还能发起视频通话，把奖状举给家人看。'
+  };
   const devices={
-    'gate-guardhouse':{
-      id:'FZ-GATE-PHONE-R',name:'校壹通',icon:'call',photo:[629,338,160,232],
-      intro:'放学前，学生刷卡或通过人脸识别，就能在校壹通上查看家长留言，确认今天谁来接。接送安排有变，可以给家长留言，或通过语音通话商量碰面地点。刚领到奖状的孩子，还能发起视频通话，把奖状举给家人看。'
-    },
+    'gate-guardhouse':{...phoneDetails,id:'FZ-GATE-PHONE-R',photo:[629,338,160,232]},
+    'gate-garden-phone':{...phoneDetails,id:'FZ-GATE-PHONE-L',area:'校门内侧 · 左侧木格门旁'},
     'b-moral-exchange':{
       id:'ax-through-moral-exchange',name:'德育兑换机',icon:'gift',photo:[553,151,321,518],
       intro:'学生可以用平日积累的德育积分，给自己换一支中性笔、一本笔记本，也可以为心仪的运动水杯或折叠雨伞再攒一攒。从选定目标到亲手取出礼品，孩子在收获鼓励的同时，也学着根据自己的需要做选择、定计划。'
